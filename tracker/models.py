@@ -17,7 +17,7 @@ class Product(models.Model):
 # price record model
 class PriceRecord(models.Model):
     product = models.ForeignKey(
-        Product, on_delete = models.CASCADE
+        Product, on_delete = models.CASCADE, related_name="history"
     )  
     price = models.DecimalField(max_digits = 10, decimal_places = 2)   
     recorded_at = models.DateTimeField(auto_now_add=True)
