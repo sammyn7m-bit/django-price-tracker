@@ -1,0 +1,27 @@
+{% if products %}
+  <div class="grid">
+    {% for product in products %}
+      <a href="{% url 'tracker:product_detail' product.pk %}" class="card">
+        {% if product.image_url %}
+          <img
+            src="{{ product.image_url }}"
+            alt="{{ product.title }}"
+            class="card-img"
+            loading="lazy"
+          />
+        {% endif %}
+        <div class="card-info">
+          <span class="detail-category">{{ product.category }}</span>
+          <p class="card-title">{{ product.title }}</p>
+          <div class="card-meta">
+            <span class="card-price">£{{ product.current_price }}</span>
+            <span class="card-log">{{ product.history.count }} log{{ product.history.count|pluralize }}</span>
+          </div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty-state">No products matched "{{ query }}".</p>
+{% endif %}
+

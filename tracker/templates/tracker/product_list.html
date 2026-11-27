@@ -1,0 +1,37 @@
+{% extends "tracker/base.html" %}
+
+{% block title %}PriceWatch — Tracked Products{% endblock %}
+
+{% block header_right %}
+  <span class="badge">{{ products.count }} items</span>
+{% endblock %}
+
+{% block content %}
+  <form
+    method="get"
+    action="{% url 'tracker:product_list' %}"
+    hx-get="{% url 'tracker:product_list' %}"
+    hx-target="#product-grid"
+    hx-include="this"
+    hx-trigger="keyup changed delay:300ms from:#search-input, change from:#sort-select"
+    class="controls"
+  >
+    <input
+      id="search-input"
+      type="search"
+      name="q"
+      value="{{ query }}"
+      placeholder="Search books..."
+    />
+    <select id="sort-select" name="sort" onchange="if (!window.htmx) this.form.submit()">
+      <option value="newest" {% if sort == "newest" %}selected{% endif %}>Recent</option>
+      <option value="price_asc" {% if sort == "price_asc" %}selected{% endif %}>Price: Low to High</option>
+      <option value="price_desc" {% if sort == "price_desc" %}selected{% endif %}>Price: High to Low</option>
+    </select>
+  </form>
+
+  <div id="product-grid">
+    {% include "tracker/partials/product_grid.html" %}
+  </div>
+{% endblock %}
+

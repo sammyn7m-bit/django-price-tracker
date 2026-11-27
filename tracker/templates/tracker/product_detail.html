@@ -1,0 +1,36 @@
+{% extends "tracker/base.html" %}
+
+{% block title %}{{ product.title }} — PriceWatch{% endblock %}
+
+{% block header_right %}
+  <a href="{% url 'tracker:product_list' %}" class="badge">&larr; All items</a>
+{% endblock %}
+
+{% block content %}
+  <div class="detail-box">
+    {% if product.image_url %}
+      <img src="{{ product.image_url }}" alt="{{ product.title }}" class="detail-img" />
+    {% endif %}
+    <div class="detail-info">
+      <span class="detail-category">{{ product.category }}</span>
+      <h1 class="detail-title">{{ product.title }}</h1>
+      <p class="detail-price">£{{ product.current_price }}</p>
+      <a href="{{ product.url }}" target="_blank" rel="noopener noreferrer" class="btn-link">
+        View on Store &nearr;
+      </a>
+    </div>
+  </div>
+
+  <section class="history-box">
+    <h2 class="history-heading">Price History</h2>
+    <ul class="history-list">
+      {% for record in history %}
+        <li class="history-item">
+          <span class="history-date">{{ record.recorded_at|date:"M d, Y H:i" }}</span>
+          <span class="history-price">£{{ record.price }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}
+

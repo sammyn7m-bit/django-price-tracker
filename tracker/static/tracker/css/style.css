@@ -1,0 +1,251 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f8fafc;
+  color: #111827;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header {
+  width: 100%;
+  background-color: #111827;
+  color: #ffffff;
+  padding: 12px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.badge {
+  font-size: 12px;
+  color: #d1d5db;
+  background: #1f2937;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+/* Search & Sort Controls */
+.controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 640px) {
+  .controls {
+    flex-direction: row;
+  }
+}
+
+.controls input,
+.controls select {
+  width: 100%;
+  font-size: 13px;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111827;
+}
+
+@media (min-width: 640px) {
+  .controls input {
+    flex: 1;
+  }
+  .controls select {
+    width: auto;
+    min-width: 180px;
+  }
+}
+
+/* Product Grid — 1 full-width card per row on mobile */
+.grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Shared Card & Detail Box Styling */
+.card,
+.detail-box {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .detail-box {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.card-img,
+.detail-img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+  background: #f3f4f6;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .detail-img {
+    width: 240px;
+  }
+}
+
+.card-info,
+.detail-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-category {
+  font-size: 12px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.card-title,
+.detail-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.4;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid #f3f4f6;
+  font-size: 13px;
+}
+
+.card-price,
+.detail-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.card-log {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.btn-link {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 9px 14px;
+  background: #111827;
+  color: #ffffff;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  width: fit-content;
+}
+
+/* Price History Box */
+.history-box {
+  width: 100%;
+  margin-top: 16px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.history-heading {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.history-list {
+  list-style: none;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1px solid #f3f4f6;
+  font-size: 13px;
+}
+
+.history-date {
+  color: #6b7280;
+}
+
+.history-price {
+  font-weight: 600;
+  color: #111827;
+}
+
+.empty-state {
+  text-align: center;
+  color: #6b7280;
+  padding: 32px 0;
+  font-size: 13px;
+}
+
